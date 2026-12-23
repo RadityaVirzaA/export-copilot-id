@@ -295,30 +295,227 @@ function recalculate() {
   $("quotePreview").textContent = quote;
 }
 
+const ID_ALIASES = {
+  kopi: "coffee",
+  udang: "shrimp",
+  ikan: "fish",
+  cumi: "squid",
+  kepiting: "crab",
+  rumput: "seaweed",
+  "rumput laut": "seaweed",
+  arang: "charcoal",
+  briket: "charcoal",
+  batubara: "coal",
+  "batu bara": "coal",
+  nikel: "nickel",
+  timah: "tin",
+  tembaga: "copper",
+  emas: "gold",
+  karet: "rubber",
+  sawit: "palm",
+  cpo: "palm oil",
+  kelapa: "coconut",
+  kopra: "copra",
+  kayu: "wood",
+  furnitur: "furniture",
+  mebel: "furniture",
+  rotan: "rattan",
+  bambu: "bamboo",
+  cengkeh: "cloves",
+  lada: "pepper",
+  pala: "nutmeg",
+  "kayu manis": "cinnamon",
+  jahe: "ginger",
+  kunyit: "turmeric",
+  vanila: "vanilla",
+  kakao: "cocoa",
+  coklat: "chocolate",
+  teh: "tea",
+  madu: "honey",
+  gula: "sugar",
+  rempah: "spices",
+  "minyak atsiri": "essential oil",
+  nilam: "essential oil",
+  baju: "t-shirt",
+  kaos: "t-shirt",
+  pakaian: "apparel",
+  tekstil: "textile",
+  sepatu: "footwear",
+  tas: "bags",
+  kulit: "leather",
+  keramik: "ceramic",
+  kertas: "paper",
+  plastik: "plastic",
+  besi: "iron",
+  baja: "steel",
+  tembakau: "tobacco",
+  buah: "fruit",
+  mangga: "mango",
+  pisang: "banana",
+  nanas: "pineapple",
+  beras: "rice",
+};
+
+let FULL_HS_DATA = [];
+
+function getIndonesianDocsForHs(code, desc) {
+  const ch = parseInt(code.slice(0, 2), 10);
+  const base = ["Commercial Invoice", "Packing List", "PEB & NPE", "B/L or AWB", "COO (SKA)"];
+  const d = desc.toLowerCase();
+
+  if (code.startsWith("4402")) {
+    return {
+      notes: "Indonesian charcoal briquettes: strict Dangerous Goods (DG) compliance required by shipping lines.",
+      docs: [...base, "MSDS & SHT (Self-Heating Test)", "Vanning / Factory Audit"],
+    };
+  }
+  if (ch === 3 || ch === 16) {
+    return {
+      notes: "Indonesian seafood/fishery export: requires Quarantine Health Certificate (BKIPM) & cold-chain compliance.",
+      docs: [...base, "Health Certificate (BKIPM)", "Catch Certificate (EU)", "HACCP / GMP"],
+    };
+  }
+  if ((ch >= 6 && ch <= 14) || ch === 18) {
+    const extra = d.includes("coffee") || d.includes("cocoa") ? ["EUDR Geolocation (EU)"] : [];
+    return {
+      notes: "Agricultural / spice / plant commodity: verify moisture specs, quarantine rules, and destination MRL limits.",
+      docs: [...base, "Phytosanitary Certificate", "Fumigation Certificate", "COA", ...extra],
+    };
+  }
+  if (ch === 15 && d.includes("palm")) {
+    return {
+      notes: "Palm oil & derivatives: check Indonesian Export Duty (BK), Export Levy (PE), and Kemendag PE/DMO rules.",
+      docs: [...base, "Surveyor Report (LS)", "Export Approval (PE Kemendag)", "COA / Halal"],
+    };
+  }
+  if (ch === 26 || ch === 27) {
+    return {
+      notes: "Mining / mineral / energy commodity: subject to Indonesian ESDM/Kemendag export approval & surveyor verification.",
+      docs: [...base, "Surveyor Report (LS)", "Export Approval (PE)", "COA / Lab Assay"],
+    };
+  }
+  if (ch === 44 || (ch === 94 && (d.includes("wood") || d.includes("rattan") || d.includes("bamboo")))) {
+    return {
+      notes: "Timber / wooden furniture product: mandatory Indonesian timber legality verification (SVLK / V-Legal).",
+      docs: [...base, "V-Legal / SVLK Document", "FLEGT License (EU)", "ISPM-15 / Fumigation"],
+    };
+  }
+  if (ch >= 61 && ch <= 64) {
+    return {
+      notes: "Apparel / textile / footwear: generally LARTAS-free for export; verify FTA COO (Form D/E/AK/IJ) for buyer duty savings.",
+      docs: [...base, "Care & Composition Label", "FTA COO (if applicable)"],
+    };
+  }
+  if (ch === 33) {
+    return {
+      notes: "Essential oils / cosmetics: verify MSDS for air/sea transport and COA (GC-MS profile).",
+      docs: [...base, "COA (GC-MS)", "MSDS", "BPOM / Health Cert (if retail cosmetics)"],
+    };
+  }
+  return {
+    notes: "Standard HS 2022 6-digit classification. Verify 8-digit Indonesian BTKI & LARTAS status on INSW before shipment.",
+    docs: base,
+  };
+}
+
+function useHsInCalculator(code, name) {
+  $("productName").value = `${name.slice(0, 52)} (HS ${code})`;
+  recalculate();
+  document.querySelector('.tab-btn[data-tab="calc"]').click();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function loadFullHsDatabase() {
+  try {
+    const res = await fetch("data/hs2022.json");
+    if (res.ok) {
+      FULL_HS_DATA = await res.json();
+      $("hsCountSub").textContent = `${FULL_HS_DATA.length.toLocaleString("en-US")} official 6-digit HS 2022 codes loaded — search in Indonesian, English, or HS code`;
+      renderHsList($("hsSearch").value);
+    }
+  } catch (_) {
+    $("hsCountSub").textContent = "Showing curated Indonesian export commodities";
+  }
+}
+
 function renderHsList(query = "") {
-  const q = query.trim().toLowerCase();
-  const filtered = HS_DATABASE.filter(
-    (item) =>
-      !q ||
-      item.code.toLowerCase().includes(q) ||
-      item.name.toLowerCase().includes(q) ||
-      item.notes.toLowerCase().includes(q) ||
-      item.docs.some((d) => d.toLowerCase().includes(q))
-  );
+  const rawQ = query.trim().toLowerCase();
+  if (!rawQ) {
+    $("hsList").innerHTML = HS_DATABASE.map(
+      (item) => `
+      <div class="hs-card">
+        <div class="hs-head">
+          <strong>${item.name}</strong>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="hs-code">HS ${item.code}</span>
+            <button class="preset-chip" onclick="useHsInCalculator('${item.code}', \`${item.name.replace(/`/g, "")}\`)">Use in Calc →</button>
+          </div>
+        </div>
+        <div style="font-size:0.83rem;color:#94a3b8;">${item.notes}</div>
+        <div class="doc-tags">${item.docs.map((d) => `<span class="doc-tag">${d}</span>`).join("")}</div>
+      </div>`
+    ).join("");
+    return;
+  }
+
+  // Expand Indonesian aliases into search terms
+  const searchTerms = [rawQ];
+  Object.entries(ID_ALIASES).forEach(([idWord, enWord]) => {
+    if (rawQ === idWord || rawQ.includes(idWord)) {
+      searchTerms.push(enWord);
+    }
+  });
+  const numericQ = rawQ.replace(/\./g, "");
+
+  // 1. Curated Indonesian matches first
+  const curatedMatches = HS_DATABASE.filter((item) => {
+    const hay = `${item.code} ${item.code.replace(".", "")} ${item.name} ${item.notes}`.toLowerCase();
+    return searchTerms.some((t) => hay.includes(t)) || hay.includes(numericQ);
+  });
+  const seenCodes = new Set(curatedMatches.map((m) => m.code));
+
+  // 2. Full 5,613 HS 2022 database matches
+  const fullMatches = [];
+  for (let i = 0; i < FULL_HS_DATA.length && fullMatches.length < 40; i++) {
+    const [code, desc] = FULL_HS_DATA[i];
+    if (seenCodes.has(code)) continue;
+    const codePlain = code.replace(".", "");
+    const descLower = desc.toLowerCase();
+    const hit =
+      code.startsWith(rawQ) ||
+      codePlain.startsWith(numericQ) ||
+      searchTerms.some((t) => descLower.includes(t));
+    if (hit) {
+      const info = getIndonesianDocsForHs(code, desc);
+      fullMatches.push({ code, name: desc, notes: info.notes, docs: info.docs });
+    }
+  }
+
+  const combined = [...curatedMatches, ...fullMatches];
+  if (!combined.length) {
+    $("hsList").innerHTML = `<div style="color:#94a3b8;font-size:0.86rem;">Tidak ditemukan HS code untuk "${query}". Coba kata kunci lain (misal: kopi, udang, nikel, batu bara, rotan, 0901, 4402).</div>`;
+    return;
+  }
+
+  const headerNote = `<div style="font-size:0.78rem;color:#94a3b8;margin-bottom:4px;">Menampilkan ${combined.length} hasil teratas${fullMatches.length === 40 ? " (persempit kata kunci untuk hasil lebih spesifik)" : ""}</div>`;
   $("hsList").innerHTML =
-    filtered
+    headerNote +
+    combined
       .map(
         (item) => `
       <div class="hs-card">
         <div class="hs-head">
           <strong>${item.name}</strong>
-          <span class="hs-code">HS ${item.code}</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="hs-code">HS ${item.code}</span>
+            <button class="preset-chip" onclick="useHsInCalculator('${item.code}', \`${item.name.replace(/`/g, "").replace(/'/g, "")}\`)">Use in Calc →</button>
+          </div>
         </div>
         <div style="font-size:0.83rem;color:#94a3b8;">${item.notes}</div>
         <div class="doc-tags">${item.docs.map((d) => `<span class="doc-tag">${d}</span>`).join("")}</div>
       </div>`
       )
-      .join("") || `<div style="color:#94a3b8;font-size:0.86rem;">No matching HS code found. Try "coffee", "charcoal", "furniture", or "0901".</div>`;
+      .join("");
 }
 
 function renderRiskChecklist() {
@@ -393,3 +590,4 @@ renderHsList();
 renderRiskChecklist();
 recalculate();
 loadLiveFx();
+loadFullHsDatabase();
