@@ -3,221 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Export Copilot ID — Incoterms 2020 Margin, Live FX & HS Screener</title>
-  <meta name="description" content="Indonesian Export Trade Copilot: Live FX rates, EXW/FOB/CFR/CIF landed cost & margin simulator, HS Code lookup, and B2B buyer red-flag screener." />
+  <title>Export Copilot ID — FOB/CIF Margin, HS 2022 &amp; Proforma Quote</title>
+  <meta name="description" content="Indonesian export calculator for Incoterms 2020 (EXW/FOB/CFR/CIF), live FX rates, 5,613 HS 2022 codes, and printable Proforma Quotations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div class="brand-group">
-        <div class="logo-mark">EX</div>
-        <div>
-          <div class="brand-title">Export Copilot ID</div>
-          <div class="brand-sub">Incoterms 2020 Landed Cost, Live FX, HS Code &amp; Buyer Risk Desk</div>
-        </div>
+      <div class="brand">
+        <span class="brand-name">Export Copilot ID</span>
+        <span class="brand-tag">Incoterms 2020 · HS 2022 · Proforma Quote</span>
       </div>
-      <div class="top-links">
-        <a class="pill-link" href="https://radityavirzaa.github.io" target="_blank" rel="noopener">Portfolio</a>
-        <a class="pill-link" href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">GitHub Repo →</a>
-      </div>
+      <nav class="top-nav">
+        <a href="https://radityavirzaa.github.io">Portfolio</a>
+        <a href="https://github.com/RadityaVirzaA/export-copilot-id" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </header>
 
-    <div class="fx-strip" id="fxStrip">
-      <div class="fx-card"><div class="fx-pair"><span>USD / IDR</span><span>Spot</span></div><div class="fx-val" id="fxUSD">Loading...</div></div>
-      <div class="fx-card"><div class="fx-pair"><span>EUR / IDR</span><span>Europe</span></div><div class="fx-val" id="fxEUR">Loading...</div></div>
-      <div class="fx-card"><div class="fx-pair"><span>AED / IDR</span><span>UAE / ME</span></div><div class="fx-val" id="fxAED">Loading...</div></div>
-      <div class="fx-card"><div class="fx-pair"><span>SGD / IDR</span><span>ASEAN</span></div><div class="fx-val" id="fxSGD">Loading...</div></div>
-      <div class="fx-card"><div class="fx-pair"><span>JPY / IDR</span><span>Japan</span></div><div class="fx-val" id="fxJPY">Loading...</div></div>
-    </div>
-    <div class="fx-status">
-      <div><span class="live-dot"></span><span id="fxTimestamp">Fetching live FX reference rates...</span></div>
-      <div>Built for Indonesian exporters, traders &amp; SMEs</div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="calc">1. FOB / CIF Margin Simulator</button>
-      <button class="tab-btn" data-tab="hs">2. HS Code &amp; Export Docs</button>
-      <button class="tab-btn" data-tab="risk">3. Buyer Red-Flag Screener</button>
+    <div class="fx-band">
+      <div class="fx-items">
+        <div class="fx-item"><span class="fx-pair">USD/IDR</span><span class="fx-val" id="fxUSD">—</span></div>
+        <div class="fx-item"><span class="fx-pair">EUR/IDR</span><span class="fx-val" id="fxEUR">—</span></div>
+        <div class="fx-item"><span class="fx-pair">AED/IDR</span><span class="fx-val" id="fxAED">—</span></div>
+        <div class="fx-item"><span class="fx-pair">SGD/IDR</span><span class="fx-val" id="fxSGD">—</span></div>
+        <div class="fx-item"><span class="fx-pair">JPY/IDR</span><span class="fx-val" id="fxJPY">—</span></div>
+      </div>
+      <span class="fx-meta" id="fxTimestamp">Loading live FX...</span>
     </div>
 
-    <!-- TAB 1: CALCULATOR -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="calc">Margin &amp; Quote</button>
+      <button class="tab-btn" data-tab="hs">HS Codes (5,613)</button>
+      <button class="tab-btn" data-tab="risk">Buyer Check</button>
+    </div>
+
+    <!-- TAB 1: MARGIN & QUOTATION -->
     <section id="tab-calc" class="tab-panel active">
       <div class="calc-layout">
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">Shipment &amp; Cost Parameters</div>
-              <div class="panel-sub">Select a commodity preset or enter custom supplier &amp; logistics costs</div>
-            </div>
-          </div>
-
+        <div>
+          <h2 class="section-head">Shipment Costs</h2>
           <div class="presets" id="presetChips"></div>
 
           <div class="form-grid">
             <div class="field full">
               <label for="productName">Product &amp; HS Code</label>
-              <input id="productName" type="text" value="Coconut Charcoal Briquettes (HS 4402.20)" />
+              <input id="productName" type="text" value="Coconut Shell Charcoal Briquettes (HS 4402.20)" />
+            </div>
+
+            <div class="field">
+              <label for="sellerName">Exporter / Company Name</label>
+              <input id="sellerName" type="text" value="PT Nusantara Trade Indonesia" />
+            </div>
+
+            <div class="field">
+              <label for="buyerName">Buyer / Consignee</label>
+              <input id="buyerName" type="text" value="Al-Noor Trading LLC, Dubai" />
             </div>
 
             <div class="field">
               <label for="incoterm">Incoterm 2020</label>
               <select id="incoterm">
-                <option value="EXW">EXW (Ex Works — Factory)</option>
-                <option value="FOB" selected>FOB (Free On Board — Tanjung Priok)</option>
-                <option value="CFR">CFR (Cost &amp; Freight)</option>
-                <option value="CIF">CIF (Cost, Insurance &amp; Freight)</option>
+                <option value="EXW">EXW — Ex Works</option>
+                <option value="FOB" selected>FOB — Free On Board</option>
+                <option value="CFR">CFR — Cost &amp; Freight</option>
+                <option value="CIF">CIF — Cost, Insurance &amp; Freight</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="fxRate">FX Rate (USD → IDR)</label>
+              <label for="fxRate">USD / IDR Rate</label>
               <input id="fxRate" type="number" step="50" value="16200" />
             </div>
 
             <div class="field">
-              <label for="qtyKg">Shipment Volume (kg)</label>
+              <label for="qtyKg">Volume (kg)</label>
               <input id="qtyKg" type="number" min="1" step="100" value="18000" />
             </div>
 
             <div class="field">
-              <label for="buyPriceIdr">Supplier COGS (IDR / kg)</label>
+              <label for="buyPriceIdr">Supplier COGS (IDR/kg)</label>
               <input id="buyPriceIdr" type="number" step="500" value="17500" />
             </div>
 
             <div class="field">
-              <label for="sellPriceUsd">Quoted Export Price (USD / kg)</label>
+              <label for="sellPriceUsd">Quote Price (USD/kg)</label>
               <input id="sellPriceUsd" type="number" step="0.05" value="1.45" />
             </div>
 
             <div class="field">
-              <label for="inlandIdr">Inland Trucking &amp; Stuffing (IDR)</label>
+              <label for="inlandIdr">Trucking &amp; Stuffing (IDR)</label>
               <input id="inlandIdr" type="number" step="500000" value="6500000" />
             </div>
 
             <div class="field">
-              <label for="customsDocsIdr">PEB, Customs, COO &amp; Lab/Fumigation (IDR)</label>
-              <input id="customsDocsIdr" type="number" step="250000" value="4800000" />
+              <label for="customsDocsIdr">PEB, Customs, COO, Lab (IDR)</label>
+              <input id="customsDocsIdr" type="number" step="250000" value="5200000" />
             </div>
 
             <div class="field">
-              <label for="freightUsd">Ocean / Air Freight (USD, for CFR/CIF)</label>
+              <label for="freightUsd">Freight (USD, CFR/CIF)</label>
               <input id="freightUsd" type="number" step="100" value="2400" />
             </div>
 
             <div class="field">
-              <label for="bankFeePct">Bank / LC / TT Fee (%)</label>
+              <label for="bankFeePct">Bank / LC Fee (%)</label>
               <input id="bankFeePct" type="number" step="0.1" value="0.5" />
             </div>
 
             <div class="field">
-              <label for="portName">Loading / Destination Port</label>
+              <label for="portName">Route (POL → POD)</label>
               <input id="portName" type="text" value="Tanjung Priok, ID → Jebel Ali, UAE" />
             </div>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
+        <div class="result-sheet">
+          <div class="profit-hero">
             <div>
-              <div class="panel-title">Deal Profitability &amp; Landed Cost</div>
-              <div class="panel-sub" id="incotermSummary">FOB Tanjung Priok basis</div>
+              <div class="profit-label" id="incotermSummary">Net Profit · FOB</div>
+              <div class="profit-big" id="outProfitUsd">$0.00</div>
+              <div class="profit-idr" id="outProfitIdr">Rp 0</div>
+            </div>
+            <span class="margin-badge pos-badge" id="outMarginPct">0.0%</span>
+          </div>
+
+          <div class="stats-row">
+            <div>
+              <div class="stat-k">Revenue</div>
+              <div class="stat-v" id="outRevenueUsd">$0</div>
+            </div>
+            <div>
+              <div class="stat-k">Total Cost</div>
+              <div class="stat-v" id="outTotalCostUsd">$0</div>
+            </div>
+            <div>
+              <div class="stat-k">Break-Even</div>
+              <div class="stat-v" id="outBreakeven">$0.00/kg</div>
             </div>
           </div>
 
-          <div class="kpi-grid">
-            <div class="kpi">
-              <div class="kpi-label">Total Export Revenue</div>
-              <div class="kpi-num" id="outRevenueUsd">$0</div>
-              <div class="kpi-sub" id="outRevenueIdr">Rp 0</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">Net Profit</div>
-              <div class="kpi-num pos" id="outProfitUsd">$0</div>
-              <div class="kpi-sub" id="outProfitIdr">Rp 0</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">Net Margin</div>
-              <div class="kpi-num" id="outMarginPct">0%</div>
-              <div class="kpi-sub" id="outMarginVerdict">Healthy</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">Break-Even Price</div>
-              <div class="kpi-num" id="outBreakeven">$0.00/kg</div>
-              <div class="kpi-sub" id="outTotalCostUsd">Total cost: $0</div>
-            </div>
-          </div>
+          <div class="bar-track" id="costBar"></div>
+          <div class="bar-legend" id="costLegend"></div>
 
-          <div class="bar-wrap">
-            <div class="bar-track" id="costBar"></div>
-            <div class="bar-legend" id="costLegend"></div>
-          </div>
-
-          <div style="margin-top: 14px;">
-            <div style="font-size:0.8rem;font-weight:700;margin-bottom:8px;color:#cbd5e1;">FX Rate Sensitivity (USD/IDR Shock Test)</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Scenario</th>
-                  <th>USD/IDR</th>
-                  <th>Net Profit (IDR)</th>
-                  <th>Margin</th>
-                </tr>
-              </thead>
-              <tbody id="fxSensitivityBody"></tbody>
-            </table>
-          </div>
+          <div class="table-caption">USD/IDR Shock Test</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Shift</th>
+                <th>USD/IDR</th>
+                <th>Profit (IDR)</th>
+                <th>Margin</th>
+              </tr>
+            </thead>
+            <tbody id="fxSensitivityBody"></tbody>
+          </table>
 
           <div class="btn-row">
-            <button class="btn btn-primary" id="copyQuoteBtn">Copy Buyer Quotation (EN)</button>
-            <button class="btn" id="resetBtn">Reset Defaults</button>
+            <button class="btn btn-primary" id="printPdfBtn">Save PDF Proforma</button>
+            <button class="btn btn-dark" id="copyQuoteBtn">Copy Text Quote</button>
+            <button class="btn" id="resetBtn">Reset</button>
           </div>
           <div class="quote-box" id="quotePreview"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: HS CODE & DOCS -->
+    <!-- TAB 2: HS CODES -->
     <section id="tab-hs" class="tab-panel">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">Indonesian Export HS Code &amp; Mandatory Document Lookup (HS 2022)</div>
-            <div class="panel-sub" id="hsCountSub">Loading 5,613 official 6-digit HS codes + Indonesian export compliance rules...</div>
-          </div>
-        </div>
-        <div class="search-bar">
-          <input id="hsSearch" type="text" placeholder="Cari produk (ID/EN) atau kode HS: misal kopi, udang, nikel, batu bara, rotan, pala, 0901, 4402..." />
-        </div>
-        <div class="hs-list" id="hsList"></div>
+      <div class="hs-controls">
+        <input class="hs-search" id="hsSearch" type="text" placeholder="Cari produk (ID/EN) atau kode HS: kopi, udang, nikel, rotan, 0901..." />
+        <span class="hs-count" id="hsCountSub">Loading HS 2022...</span>
       </div>
+      <div class="hs-table" id="hsList"></div>
     </section>
 
-    <!-- TAB 3: BUYER RED-FLAG SCREENER -->
+    <!-- TAB 3: BUYER RISK CHECK -->
     <section id="tab-risk" class="tab-panel">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">B2B Overseas Buyer Red-Flag Screener</div>
-            <div class="panel-sub">Check any warning signals observed from an incoming buyer inquiry before shipping or paying fees</div>
-          </div>
-        </div>
-        <div class="risk-verdict verdict-safe" id="riskVerdict">
-          <strong id="riskScoreLabel">Trust Score: 100/100 — Low Risk</strong>
-          <div style="font-size:0.84rem;margin-top:4px;opacity:0.9;" id="riskAdvice">No red flags selected. Still verify buyer company registry and use secure payment terms (T/T 30-50% deposit or Irrevocable L/C at sight).</div>
+      <div class="risk-wrap">
+        <div class="risk-banner risk-safe" id="riskVerdict">
+          <strong id="riskScoreLabel">Trust Score: 100 / 100</strong>
+          <span style="font-size:0.84rem;" id="riskAdvice">Low risk. Keep standard 30–50% T/T deposit or Irrevocable L/C.</span>
         </div>
         <div id="riskChecklist"></div>
       </div>
     </section>
 
     <footer>
-      <span>Export Copilot ID • Built by <a href="https://radityavirzaa.github.io" target="_blank" rel="noopener">Raditya Virza</a></span>
-      <span>Disclaimer: Reference estimator for trade planning; confirm final tariff/LARTAS via INSW &amp; freight forwarder.</span>
+      <span>Built by <a href="https://radityavirzaa.github.io">Raditya Virza</a></span>
+      <span>Verify final tariff &amp; LARTAS via INSW before shipment.</span>
     </footer>
   </div>
+
+  <!-- Printable Proforma Quotation Sheet -->
+  <div id="printSheet"></div>
 
   <script src="app.js"></script>
 </body>

@@ -1,8 +1,8 @@
-// Export Copilot ID — Interactive Trade Simulator, Live FX, HS Lookup & Buyer Risk Screener
+// Export Copilot ID — Incoterms 2020 Simulator, Live FX, HS 2022 (5,613 codes) & Printable Proforma Quote
 
 const PRESETS = [
   {
-    name: "Coconut Charcoal (20ft FCL)",
+    name: "Charcoal 20ft",
     product: "Coconut Shell Charcoal Briquettes (HS 4402.20)",
     incoterm: "FOB",
     qtyKg: 18000,
@@ -15,8 +15,8 @@ const PRESETS = [
     portName: "Tanjung Priok, ID → Jebel Ali, UAE",
   },
   {
-    name: "Specialty Coffee (1 Ton LCL)",
-    product: "Arabica Green Coffee Beans — Gayo/Java (HS 0901.11)",
+    name: "Coffee 1T",
+    product: "Arabica Green Coffee Beans (HS 0901.11)",
     incoterm: "CIF",
     qtyKg: 1000,
     buyPriceIdr: 118000,
@@ -28,8 +28,8 @@ const PRESETS = [
     portName: "Tanjung Priok, ID → Rotterdam, NL",
   },
   {
-    name: "Cloves / Spices (5 Ton)",
-    product: "Indonesian Whole Cloves — Lal Pari (HS 0907.10)",
+    name: "Cloves 5T",
+    product: "Indonesian Whole Cloves (HS 0907.10)",
     incoterm: "FOB",
     qtyKg: 5000,
     buyPriceIdr: 122000,
@@ -41,8 +41,8 @@ const PRESETS = [
     portName: "Tanjung Perak, ID → Dubai, UAE",
   },
   {
-    name: "Teak Furniture (20ft FCL)",
-    product: "Solid Teak Indoor Furniture — SVLK Certified (HS 9403.60)",
+    name: "Teak Furniture",
+    product: "Solid Teak Furniture — SVLK (HS 9403.60)",
     incoterm: "FOB",
     qtyKg: 4500,
     buyPriceIdr: 72000,
@@ -51,11 +51,11 @@ const PRESETS = [
     customsDocsIdr: 6800000,
     freightUsd: 2900,
     bankFeePct: 0.75,
-    portName: "Tanjung Emas, ID → Zurich via Rotterdam",
+    portName: "Tanjung Emas, ID → Rotterdam, NL",
   },
   {
-    name: "Custom Garment (Air LCL)",
-    product: "Handcrafted Custom Cotton Apparel (HS 6109.10)",
+    name: "Apparel Air",
+    product: "Custom Cotton Apparel (HS 6109.10)",
     incoterm: "CIF",
     qtyKg: 120,
     buyPriceIdr: 240000,
@@ -64,67 +64,42 @@ const PRESETS = [
     customsDocsIdr: 1600000,
     freightUsd: 540,
     bankFeePct: 1.2,
-    portName: "CGK Air Cargo → Tokyo / Los Angeles",
+    portName: "CGK Air Cargo → Tokyo, JP",
   },
 ];
 
-const HS_DATABASE = [
-  {
-    code: "4402.20",
-    name: "Coconut Shell Charcoal Briquettes (Shisha / BBQ)",
-    notes: "High demand in Middle East & Europe. Strict DG (Dangerous Goods) compliance required.",
-    docs: ["Commercial Invoice", "Packing List", "PEB & NPE", "Bill of Lading", "COO (SKA)", "MSDS & SHT (Self-Heating Test)", "Factory Audit / Vanning Report"],
-  },
-  {
-    code: "0901.11",
-    name: "Coffee, Not Roasted, Not Decaffeinated (Green Beans)",
-    notes: "Major Indonesian export (Gayo, Toraja, Kintamani, Java). Check EUDR traceability for EU.",
-    docs: ["Commercial Invoice", "Packing List", "PEB & NPE", "Phytosanitary Certificate", "ICO Certificate of Origin", "Fumigation Certificate", "EUDR Geolocation (EU)"],
-  },
-  {
-    code: "0907.10",
-    name: "Cloves (Whole Fruit, Cloves and Stems)",
-    notes: "Check moisture level (<12%) and cleanliness specs before stuffing.",
-    docs: ["Commercial Invoice", "Packing List", "PEB & NPE", "Phytosanitary Certificate", "Fumigation Certificate", "COO (Form A / D / Non-Pref)"],
-  },
-  {
-    code: "0905.10",
-    name: "Vanilla Beans (Planifolia / Tahitensis)",
-    notes: "High value-to-weight ratio; often shipped via Air Freight (AWB).",
-    docs: ["Commercial Invoice", "Packing List", "PEB & NPE", "Air Waybill (AWB)", "Phytosanitary Certificate", "COA (Vanillin & Moisture)"],
-  },
-  {
-    code: "9403.60",
-    name: "Wooden Furniture (Teak / Mahogany / Rattan)",
-    notes: "Mandatory Indonesian legal timber verification (SVLK / V-Legal) for export.",
-    docs: ["Commercial Invoice", "Packing List", "PEB & NPE", "V-Legal / SVLK Document", "FLEGT License (EU)", "Fumigation / ISPM-15", "COO"],
-  },
-  {
-    code: "1511.90",
-    name: "Refined Palm Oil & Derivatives (RBD Palm Olein)",
-    notes: "Subject to Indonesian Export Duty (BK), Export Levy (PE), and DMO regulations.",
-    docs: ["Commercial Invoice", "Packing List", "PEB & NPE", "Surveyor Report (LS)", "Halal / COA", "COO", "Export Approval (PE Kemendag)"],
-  },
-  {
-    code: "6109.10",
-    name: "T-Shirts, Singlets & Knitted Cotton Apparel",
-    notes: "No export LARTAS for standard cotton garments; verify destination import duty & labeling.",
-    docs: ["Commercial Invoice", "Packing List", "PEB / CN23 (Courier)", "AWB / B/L", "COO (if claiming FTA duty reduction)", "Fabric Composition Label"],
-  },
-  {
-    code: "1801.00",
-    name: "Cocoa Beans, Whole or Broken, Raw or Roasted",
-    notes: "Subject to export duty (BK) depending on monthly MoT reference price (HPE).",
-    docs: ["Commercial Invoice", "Packing List", "PEB & NPE", "Phytosanitary Certificate", "Fumigation Certificate", "COA", "EUDR Geolocation (EU)"],
-  },
+const HS_CURATED = [
+  { code: "4402.20", name: "Coconut Shell Charcoal Briquettes", notes: "DG cargo — shipping lines require MSDS & Self-Heating Test.", docs: ["Invoice", "Packing List", "PEB/NPE", "B/L", "COO", "MSDS & SHT"] },
+  { code: "0901.11", name: "Green Coffee Beans (Not Roasted)", notes: "EU destinations require EUDR farm geolocation polygons.", docs: ["Invoice", "Packing List", "PEB/NPE", "Phytosanitary", "ICO COO", "Fumigation", "EUDR (EU)"] },
+  { code: "0907.10", name: "Cloves (Whole Fruit & Stems)", notes: "Check moisture (<12%) and cleanliness grade prior to stuffing.", docs: ["Invoice", "Packing List", "PEB/NPE", "Phytosanitary", "Fumigation", "COO"] },
+  { code: "0905.10", name: "Vanilla Beans (Planifolia / Tahitensis)", notes: "High value-to-weight; commonly shipped by Air Waybill.", docs: ["Invoice", "Packing List", "PEB/NPE", "AWB", "Phytosanitary", "COA"] },
+  { code: "9403.60", name: "Wooden Furniture (Teak / Rattan)", notes: "Mandatory Indonesian legal timber verification (SVLK / V-Legal).", docs: ["Invoice", "Packing List", "PEB/NPE", "V-Legal / SVLK", "FLEGT (EU)", "ISPM-15"] },
+  { code: "1511.90", name: "Refined Palm Oil & Derivatives", notes: "Subject to Export Duty (BK), Levy (PE), and Kemendag PE rules.", docs: ["Invoice", "Packing List", "PEB/NPE", "Surveyor (LS)", "PE Kemendag", "COA"] },
+  { code: "6109.10", name: "Knitted Cotton T-Shirts & Apparel", notes: "No export LARTAS; attach FTA COO if buyer claims tariff cut.", docs: ["Invoice", "Packing List", "PEB/CN23", "AWB/B/L", "FTA COO"] },
+  { code: "1801.00", name: "Cocoa Beans (Whole or Broken)", notes: "Export duty follows monthly Kemendag reference price (HPE).", docs: ["Invoice", "Packing List", "PEB/NPE", "Phytosanitary", "Fumigation", "EUDR (EU)"] },
 ];
+
+const ID_ALIASES = {
+  kopi: "coffee", udang: "shrimp", ikan: "fish", cumi: "squid", kepiting: "crab",
+  "rumput laut": "seaweed", rumput: "seaweed", arang: "charcoal", briket: "charcoal",
+  "batu bara": "coal", batubara: "coal", nikel: "nickel", timah: "tin", tembaga: "copper",
+  emas: "gold", karet: "rubber", sawit: "palm", cpo: "palm oil", kelapa: "coconut",
+  kopra: "copra", kayu: "wood", furnitur: "furniture", mebel: "furniture", rotan: "rattan",
+  bambu: "bamboo", cengkeh: "cloves", lada: "pepper", pala: "nutmeg", "kayu manis": "cinnamon",
+  jahe: "ginger", kunyit: "turmeric", vanila: "vanilla", kakao: "cocoa", coklat: "chocolate",
+  teh: "tea", madu: "honey", gula: "sugar", rempah: "spices", "minyak atsiri": "essential oil",
+  nilam: "essential oil", baju: "t-shirt", kaos: "t-shirt", pakaian: "apparel", tekstil: "textile",
+  sepatu: "footwear", tas: "bags", kulit: "leather", keramik: "ceramic", kertas: "paper",
+  plastik: "plastic", besi: "iron", baja: "steel", tembakau: "tobacco", buah: "fruit",
+  mangga: "mango", pisang: "banana", nanas: "pineapple", beras: "rice",
+};
 
 const RISK_ITEMS = [
-  { id: "r1", weight: 30, title: "Buyer asks you to pay an upfront 'vendor registration', 'notary', or 'tender' fee", desc: "Classic B2B advance-fee scam. Legitimate importers never ask suppliers to wire money to get a PO." },
-  { id: "r2", weight: 25, title: "Refuses standard payment terms (T/T deposit or Irrevocable L/C at sight)", desc: "Insisting on 100% OA (Open Account) or D/P on a first-time order exposes you to total non-payment." },
-  { id: "r3", weight: 15, title: "Uses only free email (Gmail/Yahoo) with no verifiable company domain or trade registry", desc: "Always cross-check company registration, LinkedIn presence, and office phone/address." },
-  { id: "r4", weight: 15, title: "Unrealistic order volume or zero technical questions on specs/samples", desc: "Real buyers negotiate moisture, grade, packaging, and test samples before ordering multiple containers." },
-  { id: "r5", weight: 15, title: "Pushes extreme urgency to ship before verifying bank instruments or buyer KYC", desc: "Artificial urgency is used to bypass due diligence and bank confirmation of L/C authenticity." },
+  { weight: 30, title: "Asks you to wire upfront 'vendor registration' or 'notary' fees", desc: "Advance-fee scam. Real buyers never charge suppliers to issue a PO." },
+  { weight: 25, title: "Refuses T/T deposit or Irrevocable L/C at sight on first order", desc: "100% Open Account or D/P on an unverified buyer risks total loss." },
+  { weight: 15, title: "Free webmail only — no company domain or trade registry match", desc: "Cross-check business license, office address, and LinkedIn history." },
+  { weight: 15, title: "Massive first order without requesting samples or lab specs", desc: "Serious buyers test moisture, grade, and packing before FCL orders." },
+  { weight: 15, title: "Extreme rush to ship before bank verification clears", desc: "Artificial urgency is used to bypass L/C and KYC checks." },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -132,53 +107,49 @@ const fmtUsd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2
 const fmtIdr = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
 
 let activePresetIdx = 0;
+let FULL_HS_DATA = [];
 
-// Fetch Live FX Rates (USD base)
 async function loadLiveFx() {
   const fallback = { IDR: 16200, EUR: 0.92, AED: 3.6725, SGD: 1.34, JPY: 155.0 };
   let rates = fallback;
-  let isLive = false;
-  let updatedStr = "Offline reference rates (editable below)";
-
+  let status = "Reference FX (editable)";
   try {
     const res = await fetch("https://open.er-api.com/v6/latest/USD");
     if (res.ok) {
       const data = await res.json();
-      if (data && data.rates && data.rates.IDR) {
+      if (data?.rates?.IDR) {
         rates = data.rates;
-        isLive = true;
-        updatedStr = `Live FX via open.er-api.com • Updated ${data.time_last_update_utc?.slice(0, 16) || "today"} UTC`;
+        status = `Live FX · ${data.time_last_update_utc?.slice(5, 16) || "Today"} UTC`;
       }
     }
   } catch (_) {}
 
-  const idrPerUsd = rates.IDR;
-  $("fxUSD").textContent = fmtIdr(idrPerUsd);
-  $("fxEUR").textContent = fmtIdr(idrPerUsd / rates.EUR);
-  $("fxAED").textContent = fmtIdr(idrPerUsd / rates.AED);
-  $("fxSGD").textContent = fmtIdr(idrPerUsd / rates.SGD);
-  $("fxJPY").textContent = fmtIdr(idrPerUsd / rates.JPY);
-  $("fxTimestamp").textContent = isLive ? updatedStr : updatedStr;
-
-  $("fxRate").value = Math.round(idrPerUsd);
+  const idr = rates.IDR;
+  $("fxUSD").textContent = fmtIdr(idr);
+  $("fxEUR").textContent = fmtIdr(idr / rates.EUR);
+  $("fxAED").textContent = fmtIdr(idr / rates.AED);
+  $("fxSGD").textContent = fmtIdr(idr / rates.SGD);
+  $("fxJPY").textContent = fmtIdr(idr / rates.JPY);
+  $("fxTimestamp").textContent = status;
+  $("fxRate").value = Math.round(idr);
   recalculate();
 }
 
 function renderPresets() {
   const box = $("presetChips");
   box.innerHTML = "";
-  PRESETS.forEach((p, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "preset-chip" + (idx === activePresetIdx ? " active" : "");
-    btn.textContent = p.name;
-    btn.onclick = () => applyPreset(idx);
-    box.appendChild(btn);
+  PRESETS.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "preset-chip" + (i === activePresetIdx ? " active" : "");
+    b.textContent = p.name;
+    b.onclick = () => applyPreset(i);
+    box.appendChild(b);
   });
 }
 
-function applyPreset(idx) {
-  activePresetIdx = idx;
-  const p = PRESETS[idx];
+function applyPreset(i) {
+  activePresetIdx = i;
+  const p = PRESETS[i];
   $("productName").value = p.product;
   $("incoterm").value = p.incoterm;
   $("qtyKg").value = p.qtyKg;
@@ -201,16 +172,16 @@ function computeDeal(fxOverride = null) {
   const sellUsd = Math.max(0, parseFloat($("sellPriceUsd").value) || 0);
   const inlandIdr = Math.max(0, parseFloat($("inlandIdr").value) || 0);
   const customsIdr = Math.max(0, parseFloat($("customsDocsIdr").value) || 0);
-  const freightInputUsd = Math.max(0, parseFloat($("freightUsd").value) || 0);
-  const bankFeePct = Math.max(0, parseFloat($("bankFeePct").value) || 0);
+  const freightIn = Math.max(0, parseFloat($("freightUsd").value) || 0);
+  const bankPct = Math.max(0, parseFloat($("bankFeePct").value) || 0);
 
   const revenueUsd = qty * sellUsd;
   const cogsUsd = (qty * buyIdr) / fx;
   const inlandUsd = incoterm === "EXW" ? 0 : inlandIdr / fx;
   const customsUsd = incoterm === "EXW" ? 0 : customsIdr / fx;
-  const freightUsd = incoterm === "CFR" || incoterm === "CIF" ? freightInputUsd : 0;
+  const freightUsd = incoterm === "CFR" || incoterm === "CIF" ? freightIn : 0;
   const insuranceUsd = incoterm === "CIF" ? revenueUsd * 1.1 * 0.005 : 0;
-  const bankUsd = revenueUsd * (bankFeePct / 100);
+  const bankUsd = revenueUsd * (bankPct / 100);
 
   const totalCostUsd = cogsUsd + inlandUsd + customsUsd + freightUsd + insuranceUsd + bankUsd;
   const profitUsd = revenueUsd - totalCostUsd;
@@ -219,7 +190,7 @@ function computeDeal(fxOverride = null) {
   const breakevenUsd = totalCostUsd / qty;
 
   return {
-    incoterm, fx, qty, revenueUsd, cogsUsd, inlandUsd, customsUsd,
+    incoterm, fx, qty, sellUsd, revenueUsd, cogsUsd, inlandUsd, customsUsd,
     freightUsd, insuranceUsd, bankUsd, totalCostUsd, profitUsd, profitIdr,
     marginPct, breakevenUsd,
   };
@@ -227,337 +198,226 @@ function computeDeal(fxOverride = null) {
 
 function recalculate() {
   const d = computeDeal();
-
-  $("incotermSummary").textContent = `${d.incoterm} basis • ${$("portName").value} • ${d.qty.toLocaleString("id-ID")} kg`;
-  $("outRevenueUsd").textContent = fmtUsd(d.revenueUsd);
-  $("outRevenueIdr").textContent = fmtIdr(d.revenueUsd * d.fx);
-
-  const pEl = $("outProfitUsd");
-  pEl.textContent = fmtUsd(d.profitUsd);
-  pEl.className = "kpi-num " + (d.profitUsd > 0 ? "pos" : "neg");
+  $("incotermSummary").textContent = `Net Profit · ${d.incoterm} (${d.qty.toLocaleString("en-US")} kg)`;
+  $("outProfitUsd").textContent = fmtUsd(d.profitUsd);
+  $("outProfitUsd").style.color = d.profitUsd >= 0 ? "var(--ink-deep)" : "var(--neg)";
   $("outProfitIdr").textContent = fmtIdr(d.profitIdr);
 
   const mEl = $("outMarginPct");
-  mEl.textContent = `${d.marginPct.toFixed(1)}%`;
-  mEl.className = "kpi-num " + (d.marginPct >= 12 ? "pos" : d.marginPct >= 5 ? "warn" : "neg");
-  $("outMarginVerdict").textContent =
-    d.marginPct >= 15 ? "Strong export margin" :
-    d.marginPct >= 8 ? "Healthy B2B margin" :
-    d.marginPct > 0 ? "Thin — watch FX risk" : "Negative — raise quote";
+  mEl.textContent = `${d.marginPct.toFixed(1)}% margin`;
+  mEl.className = "margin-badge " + (d.marginPct >= 12 ? "pos-badge" : d.marginPct >= 5 ? "warn-badge" : "neg-badge");
 
+  $("outRevenueUsd").textContent = fmtUsd(d.revenueUsd);
+  $("outTotalCostUsd").textContent = fmtUsd(d.totalCostUsd);
   $("outBreakeven").textContent = `${fmtUsd(d.breakevenUsd)}/kg`;
-  $("outTotalCostUsd").textContent = `Total cost: ${fmtUsd(d.totalCostUsd)}`;
 
-  // Cost Breakdown Bar
   const base = Math.max(d.revenueUsd, d.totalCostUsd, 1);
   const segs = [
-    { label: "COGS", val: d.cogsUsd, color: "#38bdf8" },
-    { label: "Inland + Docs", val: d.inlandUsd + d.customsUsd, color: "#818cf8" },
-    { label: "Freight + Ins.", val: d.freightUsd + d.insuranceUsd, color: "#f59e0b" },
-    { label: "Bank Fee", val: d.bankUsd, color: "#f43f5e" },
-    { label: "Net Profit", val: Math.max(0, d.profitUsd), color: "#34d399" },
+    { label: "COGS", val: d.cogsUsd, color: "#163300" },
+    { label: "Inland+Docs", val: d.inlandUsd + d.customsUsd, color: "#4d7c0f" },
+    { label: "Freight+Ins", val: d.freightUsd + d.insuranceUsd, color: "#ca8a04" },
+    { label: "Bank", val: d.bankUsd, color: "#b91c1c" },
+    { label: "Profit", val: Math.max(0, d.profitUsd), color: "#9fe870" },
   ];
   $("costBar").innerHTML = segs
     .map((s) => `<div class="bar-seg" style="width:${(s.val / base) * 100}%;background:${s.color};"></div>`)
     .join("");
   $("costLegend").innerHTML = segs
     .filter((s) => s.val > 0)
-    .map((s) => `<span><span class="dot" style="background:${s.color};"></span>${s.label}: ${fmtUsd(s.val)}</span>`)
+    .map((s) => `<span><span class="dot" style="background:${s.color};"></span>${s.label} ${fmtUsd(s.val)}</span>`)
     .join("");
 
-  // FX Sensitivity Table
-  const shocks = [-0.03, -0.015, 0, 0.015, 0.03];
-  $("fxSensitivityBody").innerHTML = shocks
+  $("fxSensitivityBody").innerHTML = [-0.03, -0.015, 0, 0.015, 0.03]
     .map((pct) => {
       const simFx = Math.round(d.fx * (1 + pct));
       const sim = computeDeal(simFx);
-      const label = pct === 0 ? "Current" : `${pct > 0 ? "+" : ""}${(pct * 100).toFixed(1)}%`;
+      const label = pct === 0 ? "Spot" : `${pct > 0 ? "+" : ""}${(pct * 100).toFixed(1)}%`;
       const cls = sim.profitIdr >= 0 ? "pos" : "neg";
-      return `<tr>
-        <td>${label}</td>
-        <td>${fmtIdr(simFx)}</td>
-        <td class="${cls}">${fmtIdr(sim.profitIdr)}</td>
-        <td class="${cls}">${sim.marginPct.toFixed(1)}%</td>
-      </tr>`;
+      return `<tr><td>${label}</td><td>${fmtIdr(simFx)}</td><td class="${cls}">${fmtIdr(sim.profitIdr)}</td><td class="${cls}">${sim.marginPct.toFixed(1)}%</td></tr>`;
     })
     .join("");
 
-  // Quotation Preview
   const quote = [
-    `EXPORT QUOTATION — ${$("productName").value}`,
-    `Terms      : ${d.incoterm} (Incoterms 2020) — ${$("portName").value}`,
-    `Volume     : ${d.qty.toLocaleString("en-US")} kg`,
-    `Unit Price : ${fmtUsd(parseFloat($("sellPriceUsd").value) || 0)} / kg`,
-    `Total Value: ${fmtUsd(d.revenueUsd)}`,
-    `Payment    : 30% T/T Deposit, 70% against copy of B/L (or Irrevocable L/C at sight)`,
-    `Validity   : 7 days from quotation date`,
+    `PROFORMA QUOTATION — ${$("productName").value}`,
+    `From   : ${$("sellerName").value}`,
+    `To     : ${$("buyerName").value}`,
+    `Terms  : ${d.incoterm} (Incoterms 2020) · ${$("portName").value}`,
+    `Volume : ${d.qty.toLocaleString("en-US")} kg @ ${fmtUsd(d.sellUsd)}/kg`,
+    `Total  : ${fmtUsd(d.revenueUsd)}`,
+    `Payment: 30% T/T deposit, 70% against B/L copy (or Irrevocable L/C at sight)`,
   ].join("\n");
   $("quotePreview").textContent = quote;
+
+  const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  const refNo = `PQ-${new Date().getFullYear()}-${String(Math.floor(1000 + (d.qty % 8999)))}`;
+  $("printSheet").innerHTML = `
+    <div class="pf-head">
+      <div>
+        <div class="pf-title">PROFORMA QUOTATION</div>
+        <div style="font-size:0.9rem;margin-top:4px;font-weight:700;">${$("sellerName").value}</div>
+      </div>
+      <div class="pf-meta">
+        <div><strong>Ref:</strong> ${refNo}</div>
+        <div><strong>Date:</strong> ${today}</div>
+        <div><strong>Validity:</strong> 7 Days</div>
+      </div>
+    </div>
+    <div class="pf-grid">
+      <div><strong>Consignee / Buyer:</strong><br>${$("buyerName").value}</div>
+      <div><strong>Trade Terms (Incoterms 2020):</strong><br>${d.incoterm} — ${$("portName").value}</div>
+    </div>
+    <table class="pf-table">
+      <thead>
+        <tr>
+          <th>Description &amp; HS Code</th>
+          <th>Quantity</th>
+          <th>Unit Price (USD)</th>
+          <th>Amount (USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>${$("productName").value}</td>
+          <td>${d.qty.toLocaleString("en-US")} kg</td>
+          <td>${fmtUsd(d.sellUsd)}</td>
+          <td><strong>${fmtUsd(d.revenueUsd)}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pf-total" style="text-align:right;">TOTAL (${d.incoterm}): ${fmtUsd(d.revenueUsd)}</div>
+    <div class="pf-terms">
+      <strong>Terms &amp; Conditions:</strong><br>
+      1. Payment: 30% T/T deposit upon order confirmation, 70% balance against copy of Bill of Lading / Air Waybill (or Irrevocable L/C at sight).<br>
+      2. Export Documentation: Commercial Invoice, Packing List, PEB/NPE, Certificate of Origin (SKA), and applicable commodity certificates.<br>
+      3. Generated via Export Copilot ID.
+    </div>
+  `;
 }
-
-const ID_ALIASES = {
-  kopi: "coffee",
-  udang: "shrimp",
-  ikan: "fish",
-  cumi: "squid",
-  kepiting: "crab",
-  rumput: "seaweed",
-  "rumput laut": "seaweed",
-  arang: "charcoal",
-  briket: "charcoal",
-  batubara: "coal",
-  "batu bara": "coal",
-  nikel: "nickel",
-  timah: "tin",
-  tembaga: "copper",
-  emas: "gold",
-  karet: "rubber",
-  sawit: "palm",
-  cpo: "palm oil",
-  kelapa: "coconut",
-  kopra: "copra",
-  kayu: "wood",
-  furnitur: "furniture",
-  mebel: "furniture",
-  rotan: "rattan",
-  bambu: "bamboo",
-  cengkeh: "cloves",
-  lada: "pepper",
-  pala: "nutmeg",
-  "kayu manis": "cinnamon",
-  jahe: "ginger",
-  kunyit: "turmeric",
-  vanila: "vanilla",
-  kakao: "cocoa",
-  coklat: "chocolate",
-  teh: "tea",
-  madu: "honey",
-  gula: "sugar",
-  rempah: "spices",
-  "minyak atsiri": "essential oil",
-  nilam: "essential oil",
-  baju: "t-shirt",
-  kaos: "t-shirt",
-  pakaian: "apparel",
-  tekstil: "textile",
-  sepatu: "footwear",
-  tas: "bags",
-  kulit: "leather",
-  keramik: "ceramic",
-  kertas: "paper",
-  plastik: "plastic",
-  besi: "iron",
-  baja: "steel",
-  tembakau: "tobacco",
-  buah: "fruit",
-  mangga: "mango",
-  pisang: "banana",
-  nanas: "pineapple",
-  beras: "rice",
-};
-
-let FULL_HS_DATA = [];
 
 function getIndonesianDocsForHs(code, desc) {
   const ch = parseInt(code.slice(0, 2), 10);
-  const base = ["Commercial Invoice", "Packing List", "PEB & NPE", "B/L or AWB", "COO (SKA)"];
+  const base = ["Invoice", "Packing List", "PEB/NPE", "B/L or AWB", "COO"];
   const d = desc.toLowerCase();
-
-  if (code.startsWith("4402")) {
-    return {
-      notes: "Indonesian charcoal briquettes: strict Dangerous Goods (DG) compliance required by shipping lines.",
-      docs: [...base, "MSDS & SHT (Self-Heating Test)", "Vanning / Factory Audit"],
-    };
-  }
-  if (ch === 3 || ch === 16) {
-    return {
-      notes: "Indonesian seafood/fishery export: requires Quarantine Health Certificate (BKIPM) & cold-chain compliance.",
-      docs: [...base, "Health Certificate (BKIPM)", "Catch Certificate (EU)", "HACCP / GMP"],
-    };
-  }
+  if (code.startsWith("4402")) return { notes: "DG cargo — shipping lines require MSDS & Self-Heating Test.", docs: [...base, "MSDS & SHT"] };
+  if (ch === 3 || ch === 16) return { notes: "Fishery export — requires Quarantine Health Cert (BKIPM).", docs: [...base, "BKIPM Health Cert", "HACCP"] };
   if ((ch >= 6 && ch <= 14) || ch === 18) {
-    const extra = d.includes("coffee") || d.includes("cocoa") ? ["EUDR Geolocation (EU)"] : [];
-    return {
-      notes: "Agricultural / spice / plant commodity: verify moisture specs, quarantine rules, and destination MRL limits.",
-      docs: [...base, "Phytosanitary Certificate", "Fumigation Certificate", "COA", ...extra],
-    };
+    const eu = d.includes("coffee") || d.includes("cocoa") ? ["EUDR (EU)"] : [];
+    return { notes: "Agricultural/plant commodity — quarantine & fumigation apply.", docs: [...base, "Phytosanitary", "Fumigation", "COA", ...eu] };
   }
-  if (ch === 15 && d.includes("palm")) {
-    return {
-      notes: "Palm oil & derivatives: check Indonesian Export Duty (BK), Export Levy (PE), and Kemendag PE/DMO rules.",
-      docs: [...base, "Surveyor Report (LS)", "Export Approval (PE Kemendag)", "COA / Halal"],
-    };
-  }
-  if (ch === 26 || ch === 27) {
-    return {
-      notes: "Mining / mineral / energy commodity: subject to Indonesian ESDM/Kemendag export approval & surveyor verification.",
-      docs: [...base, "Surveyor Report (LS)", "Export Approval (PE)", "COA / Lab Assay"],
-    };
-  }
+  if (ch === 15 && d.includes("palm")) return { notes: "Palm derivatives — check BK, PE levy & Kemendag PE.", docs: [...base, "Surveyor (LS)", "PE Kemendag"] };
+  if (ch === 26 || ch === 27) return { notes: "Mining/energy — subject to ESDM/Kemendag export approval & LS.", docs: [...base, "Surveyor (LS)", "Export Approval (PE)"] };
   if (ch === 44 || (ch === 94 && (d.includes("wood") || d.includes("rattan") || d.includes("bamboo")))) {
-    return {
-      notes: "Timber / wooden furniture product: mandatory Indonesian timber legality verification (SVLK / V-Legal).",
-      docs: [...base, "V-Legal / SVLK Document", "FLEGT License (EU)", "ISPM-15 / Fumigation"],
-    };
+    return { notes: "Timber/furniture — mandatory SVLK / V-Legal verification.", docs: [...base, "V-Legal / SVLK", "ISPM-15"] };
   }
-  if (ch >= 61 && ch <= 64) {
-    return {
-      notes: "Apparel / textile / footwear: generally LARTAS-free for export; verify FTA COO (Form D/E/AK/IJ) for buyer duty savings.",
-      docs: [...base, "Care & Composition Label", "FTA COO (if applicable)"],
-    };
-  }
-  if (ch === 33) {
-    return {
-      notes: "Essential oils / cosmetics: verify MSDS for air/sea transport and COA (GC-MS profile).",
-      docs: [...base, "COA (GC-MS)", "MSDS", "BPOM / Health Cert (if retail cosmetics)"],
-    };
-  }
-  return {
-    notes: "Standard HS 2022 6-digit classification. Verify 8-digit Indonesian BTKI & LARTAS status on INSW before shipment.",
-    docs: base,
-  };
+  if (ch === 33) return { notes: "Essential oils/cosmetics — MSDS & GC-MS COA required.", docs: [...base, "COA (GC-MS)", "MSDS"] };
+  if (ch >= 61 && ch <= 64) return { notes: "Apparel/footwear — generally LARTAS-free; check FTA COO.", docs: [...base, "FTA COO"] };
+  return { notes: "Verify 8-digit Indonesian BTKI & LARTAS on INSW.", docs: base };
 }
 
-function useHsInCalculator(code, name) {
+window.useHsInCalculator = function (code, name) {
   $("productName").value = `${name.slice(0, 52)} (HS ${code})`;
   recalculate();
   document.querySelector('.tab-btn[data-tab="calc"]').click();
   window.scrollTo({ top: 0, behavior: "smooth" });
-}
+};
 
 async function loadFullHsDatabase() {
   try {
     const res = await fetch("data/hs2022.json");
     if (res.ok) {
       FULL_HS_DATA = await res.json();
-      $("hsCountSub").textContent = `${FULL_HS_DATA.length.toLocaleString("en-US")} official 6-digit HS 2022 codes loaded — search in Indonesian, English, or HS code`;
+      $("hsCountSub").textContent = `${FULL_HS_DATA.length.toLocaleString("en-US")} HS 2022 codes ready`;
       renderHsList($("hsSearch").value);
     }
   } catch (_) {
-    $("hsCountSub").textContent = "Showing curated Indonesian export commodities";
+    $("hsCountSub").textContent = "Curated Indonesian commodities";
   }
 }
 
 function renderHsList(query = "") {
   const rawQ = query.trim().toLowerCase();
+  let rows = [];
   if (!rawQ) {
-    $("hsList").innerHTML = HS_DATABASE.map(
-      (item) => `
-      <div class="hs-card">
-        <div class="hs-head">
-          <strong>${item.name}</strong>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <span class="hs-code">HS ${item.code}</span>
-            <button class="preset-chip" onclick="useHsInCalculator('${item.code}', \`${item.name.replace(/`/g, "")}\`)">Use in Calc →</button>
-          </div>
-        </div>
-        <div style="font-size:0.83rem;color:#94a3b8;">${item.notes}</div>
-        <div class="doc-tags">${item.docs.map((d) => `<span class="doc-tag">${d}</span>`).join("")}</div>
-      </div>`
-    ).join("");
+    rows = HS_CURATED;
+  } else {
+    const terms = [rawQ];
+    Object.entries(ID_ALIASES).forEach(([id, en]) => {
+      if (rawQ === id || rawQ.includes(id)) terms.push(en);
+    });
+    const numQ = rawQ.replace(/\./g, "");
+    const curated = HS_CURATED.filter((it) => {
+      const h = `${it.code} ${it.code.replace(".", "")} ${it.name}`.toLowerCase();
+      return terms.some((t) => h.includes(t)) || h.includes(numQ);
+    });
+    const seen = new Set(curated.map((c) => c.code));
+    const extra = [];
+    for (let i = 0; i < FULL_HS_DATA.length && extra.length < 40; i++) {
+      const [code, desc] = FULL_HS_DATA[i];
+      if (seen.has(code)) continue;
+      const dLow = desc.toLowerCase();
+      if (code.startsWith(rawQ) || code.replace(".", "").startsWith(numQ) || terms.some((t) => dLow.includes(t))) {
+        const info = getIndonesianDocsForHs(code, desc);
+        extra.push({ code, name: desc, notes: info.notes, docs: info.docs });
+      }
+    }
+    rows = [...curated, ...extra];
+  }
+
+  if (!rows.length) {
+    $("hsList").innerHTML = `<div style="padding:18px 4px;color:var(--muted);font-size:0.86rem;">No HS codes found for "${query}".</div>`;
     return;
   }
 
-  // Expand Indonesian aliases into search terms
-  const searchTerms = [rawQ];
-  Object.entries(ID_ALIASES).forEach(([idWord, enWord]) => {
-    if (rawQ === idWord || rawQ.includes(idWord)) {
-      searchTerms.push(enWord);
-    }
-  });
-  const numericQ = rawQ.replace(/\./g, "");
-
-  // 1. Curated Indonesian matches first
-  const curatedMatches = HS_DATABASE.filter((item) => {
-    const hay = `${item.code} ${item.code.replace(".", "")} ${item.name} ${item.notes}`.toLowerCase();
-    return searchTerms.some((t) => hay.includes(t)) || hay.includes(numericQ);
-  });
-  const seenCodes = new Set(curatedMatches.map((m) => m.code));
-
-  // 2. Full 5,613 HS 2022 database matches
-  const fullMatches = [];
-  for (let i = 0; i < FULL_HS_DATA.length && fullMatches.length < 40; i++) {
-    const [code, desc] = FULL_HS_DATA[i];
-    if (seenCodes.has(code)) continue;
-    const codePlain = code.replace(".", "");
-    const descLower = desc.toLowerCase();
-    const hit =
-      code.startsWith(rawQ) ||
-      codePlain.startsWith(numericQ) ||
-      searchTerms.some((t) => descLower.includes(t));
-    if (hit) {
-      const info = getIndonesianDocsForHs(code, desc);
-      fullMatches.push({ code, name: desc, notes: info.notes, docs: info.docs });
-    }
-  }
-
-  const combined = [...curatedMatches, ...fullMatches];
-  if (!combined.length) {
-    $("hsList").innerHTML = `<div style="color:#94a3b8;font-size:0.86rem;">Tidak ditemukan HS code untuk "${query}". Coba kata kunci lain (misal: kopi, udang, nikel, batu bara, rotan, 0901, 4402).</div>`;
-    return;
-  }
-
-  const headerNote = `<div style="font-size:0.78rem;color:#94a3b8;margin-bottom:4px;">Menampilkan ${combined.length} hasil teratas${fullMatches.length === 40 ? " (persempit kata kunci untuk hasil lebih spesifik)" : ""}</div>`;
-  $("hsList").innerHTML =
-    headerNote +
-    combined
-      .map(
-        (item) => `
-      <div class="hs-card">
-        <div class="hs-head">
-          <strong>${item.name}</strong>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <span class="hs-code">HS ${item.code}</span>
-            <button class="preset-chip" onclick="useHsInCalculator('${item.code}', \`${item.name.replace(/`/g, "").replace(/'/g, "")}\`)">Use in Calc →</button>
-          </div>
+  $("hsList").innerHTML = rows
+    .map(
+      (it) => `
+      <div class="hs-row">
+        <span class="hs-code">${it.code}</span>
+        <div>
+          <div class="hs-name">${it.name}</div>
+          <div class="hs-note">${it.notes}</div>
+          <div class="doc-tags">${it.docs.map((d) => `<span class="doc-tag">${d}</span>`).join("")}</div>
         </div>
-        <div style="font-size:0.83rem;color:#94a3b8;">${item.notes}</div>
-        <div class="doc-tags">${item.docs.map((d) => `<span class="doc-tag">${d}</span>`).join("")}</div>
+        <button class="preset-chip" onclick="useHsInCalculator('${it.code}', \`${it.name.replace(/[`']/g, "")}\`)">Use in Calc</button>
       </div>`
-      )
-      .join("");
+    )
+    .join("");
 }
 
 function renderRiskChecklist() {
   $("riskChecklist").innerHTML = RISK_ITEMS.map(
-    (item) => `
+    (it) => `
     <label class="risk-item">
-      <input type="checkbox" class="risk-check" data-weight="${item.weight}" />
+      <input type="checkbox" class="risk-check" data-weight="${it.weight}" />
       <div>
-        <div style="font-weight:600;font-size:0.88rem;color:#f8fafc;">${item.title} <span style="color:#f87171;font-size:0.76rem;">(-${item.weight} pts)</span></div>
-        <div style="font-size:0.8rem;color:#94a3b8;margin-top:2px;">${item.desc}</div>
+        <div class="risk-title">${it.title}</div>
+        <div class="risk-desc">${it.desc}</div>
       </div>
     </label>`
   ).join("");
-
-  document.querySelectorAll(".risk-check").forEach((el) => {
-    el.addEventListener("change", updateRiskScore);
-  });
+  document.querySelectorAll(".risk-check").forEach((el) => el.addEventListener("change", updateRiskScore));
 }
 
 function updateRiskScore() {
-  let penalty = 0;
-  document.querySelectorAll(".risk-check:checked").forEach((el) => {
-    penalty += parseInt(el.dataset.weight, 10) || 0;
-  });
-  const score = Math.max(0, 100 - penalty);
+  let pen = 0;
+  document.querySelectorAll(".risk-check:checked").forEach((el) => (pen += parseInt(el.dataset.weight, 10) || 0));
+  const score = Math.max(0, 100 - pen);
   const box = $("riskVerdict");
   if (score >= 80) {
-    box.className = "risk-verdict verdict-safe";
-    $("riskScoreLabel").textContent = `Trust Score: ${score}/100 — Low Risk`;
-    $("riskAdvice").textContent = "Standard due diligence applies. Verify company registry and lock in T/T deposit or Irrevocable L/C.";
+    box.className = "risk-banner risk-safe";
+    $("riskScoreLabel").textContent = `Trust Score: ${score} / 100`;
+    $("riskAdvice").textContent = "Low risk. Keep standard 30–50% T/T deposit or Irrevocable L/C.";
   } else if (score >= 55) {
-    box.className = "risk-verdict verdict-warn";
-    $("riskScoreLabel").textContent = `Trust Score: ${score}/100 — Caution (Verify Further)`;
-    $("riskAdvice").textContent = "Request verified business license, video call at buyer office, and do not ship without cleared deposit or bank-confirmed L/C.";
+    box.className = "risk-banner risk-warn";
+    $("riskScoreLabel").textContent = `Trust Score: ${score} / 100 — Caution`;
+    $("riskAdvice").textContent = "Verify company license & video call before shipping.";
   } else {
-    box.className = "risk-verdict verdict-high";
-    $("riskScoreLabel").textContent = `Trust Score: ${score}/100 — High Fraud Risk (Do Not Proceed)`;
-    $("riskAdvice").textContent = "Multiple severe red flags detected. Never pay upfront registration/notary fees or ship on Open Account.";
+    box.className = "risk-banner risk-high";
+    $("riskScoreLabel").textContent = `Trust Score: ${score} / 100 — High Fraud Risk`;
+    $("riskAdvice").textContent = "Do not proceed or wire upfront fees.";
   }
 }
 
-// Tabs
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -567,24 +427,22 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
   });
 });
 
-// Input listeners
-["productName", "incoterm", "fxRate", "qtyKg", "buyPriceIdr", "sellPriceUsd", "inlandIdr", "customsDocsIdr", "freightUsd", "bankFeePct", "portName"].forEach((id) => {
+["productName", "sellerName", "buyerName", "incoterm", "fxRate", "qtyKg", "buyPriceIdr", "sellPriceUsd", "inlandIdr", "customsDocsIdr", "freightUsd", "bankFeePct", "portName"].forEach((id) => {
   $(id).addEventListener("input", recalculate);
   $(id).addEventListener("change", recalculate);
 });
 
+$("printPdfBtn").addEventListener("click", () => window.print());
 $("copyQuoteBtn").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText($("quotePreview").textContent);
-    $("copyQuoteBtn").textContent = "Copied to Clipboard!";
-    setTimeout(() => ($("copyQuoteBtn").textContent = "Copy Buyer Quotation (EN)"), 1800);
+    $("copyQuoteBtn").textContent = "Copied";
+    setTimeout(() => ($("copyQuoteBtn").textContent = "Copy Text Quote"), 1600);
   } catch (_) {}
 });
-
 $("resetBtn").addEventListener("click", () => applyPreset(0));
 $("hsSearch").addEventListener("input", (e) => renderHsList(e.target.value));
 
-// Init
 renderPresets();
 renderHsList();
 renderRiskChecklist();
